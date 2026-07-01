@@ -987,14 +987,28 @@ function setupHamburger() {
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('sidebarOverlay');
 
-  hamburger.addEventListener('click', () => {
-    sidebar.classList.toggle('open');
-    overlay.classList.toggle('show');
-  });
+  function openSidebar() {
+    sidebar.classList.add('open');
+    overlay.classList.add('show');
+    document.body.classList.add('sidebar-open');
+  }
 
-  overlay.addEventListener('click', () => {
+  function closeSidebar() {
     sidebar.classList.remove('open');
     overlay.classList.remove('show');
+    document.body.classList.remove('sidebar-open');
+  }
+
+  hamburger.addEventListener('click', () => {
+    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+  });
+
+  // Distinguish tap vs scroll on overlay (iOS fires click after swipe)
+  let touchMoved = false;
+  overlay.addEventListener('touchstart', () => { touchMoved = false; }, { passive: true });
+  overlay.addEventListener('touchmove', () => { touchMoved = true; }, { passive: true });
+  overlay.addEventListener('click', () => {
+    if (!touchMoved) closeSidebar();
   });
 }
 
@@ -1002,5 +1016,6 @@ function closeSidebarOnMobile() {
   if (window.innerWidth <= 768) {
     document.getElementById('sidebar').classList.remove('open');
     document.getElementById('sidebarOverlay').classList.remove('show');
+    document.body.classList.remove('sidebar-open');
   }
 }

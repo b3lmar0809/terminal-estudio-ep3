@@ -610,10 +610,18 @@ body {
   inset: 0;
   background: rgba(0, 0, 0, 0.6);
   z-index: 49;
+  touch-action: none;
 }
 
 .sidebar-overlay.show {
   display: block;
+}
+
+/* Lock body scroll when mobile sidebar is open */
+body.sidebar-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
 }
 
 /* ===== RESPONSIVE — TABLET ===== */
@@ -638,10 +646,16 @@ body {
     min-width: 280px;
     z-index: 50;
     transition: left 0.3s ease;
+    overscroll-behavior: contain;
   }
 
   .sidebar.open {
     left: 0;
+  }
+
+  .categories {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
 
   .autocomplete {
