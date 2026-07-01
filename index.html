@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal de Estudio — EP3 VidalCasino EKS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h1>K8s Terminal</h1>
+      <p>EP3 VidalCasino · AWS EKS</p>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar comando..." autocomplete="off">
+    </div>
+    <div class="categories" id="categories">
+      <!-- Se genera dinámicamente por JS -->
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="top-bar">
+      <div class="tabs">
+        <button class="tab active">Terminal</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnAll" title="Mostrar todos los comandos">📖 Ver todo</button>
+        <button class="btn btn-danger" id="btnClear" title="Limpiar terminal">🗑️ Limpiar</button>
+      </div>
+    </div>
+
+    <div class="terminal-area">
+      <div class="terminal-output" id="output">
+        <!-- Se genera dinámicamente -->
+      </div>
+
+      <div id="autocomplete" class="autocomplete"></div>
+
+      <div class="terminal-input-area">
+        <span class="input-prompt">cloudshell-user@casino-eks $</span>
+        <input type="text" id="cmdInput" placeholder="Escribe un comando (Tab = autocompletar, ↑↓ = historial)" autocomplete="off" autofocus>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
