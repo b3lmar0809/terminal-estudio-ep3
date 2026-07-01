@@ -655,6 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupInput();
   setupSearch();
   setupButtons();
+  setupHamburger();
 });
 
 // ===== SIDEBAR =====
@@ -807,6 +808,7 @@ function executeCommand(cmd) {
 
   // Clear input
   document.getElementById('cmdInput').value = '';
+  closeSidebarOnMobile();
 }
 
 function appendUnknown(cmd) {
@@ -828,6 +830,7 @@ ${Object.keys(COMMANDS).map(c => `  <span class="highlight">${c}</span>`).join('
     </div>`;
   output.appendChild(block);
   output.scrollTop = output.scrollHeight;
+  closeSidebarOnMobile();
 }
 
 // ===== INPUT =====
@@ -976,4 +979,28 @@ function showToast(msg) {
   toast.textContent = msg;
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// ===== HAMBURGER =====
+function setupHamburger() {
+  const hamburger = document.getElementById('hamburger');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+
+  hamburger.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  });
+}
+
+function closeSidebarOnMobile() {
+  if (window.innerWidth <= 768) {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('show');
+  }
 }

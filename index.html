@@ -8,8 +8,11 @@
 </head>
 <body>
 
+  <!-- OVERLAY (mobile sidebar) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
   <!-- SIDEBAR -->
-  <div class="sidebar">
+  <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <h1>K8s Terminal</h1>
       <p>EP3 VidalCasino · AWS EKS</p>
@@ -25,6 +28,7 @@
   <!-- MAIN -->
   <div class="main">
     <div class="top-bar">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">☰</button>
       <div class="tabs">
         <button class="tab active">Terminal</button>
       </div>
